@@ -111,7 +111,7 @@ Debug（`-Onone`）模拟器构建，数字偏保守。峰值内存列是 XCTest
 
 ## 系列
 
-九款 UIKit 套件，同一套规矩——纯 Swift、零 SwiftUI、零第三方依赖，每个数字都由 `XCTMetric` 在真实 Apple 工具链上实测；Gumroad 每款 `$2.90`，前 3 款同时在 Codester 以 `$15` 出售：
+十款 UIKit 套件，同一套规矩——纯 Swift、零 SwiftUI、零第三方依赖，每个数字都由 `XCTMetric` 在真实 Apple 工具链上实测；Gumroad 每款 `$2.90`，前 3 款同时在 Codester 以 `$15` 出售：
 
 | 套件 | 是什么 | 购买 |
 |---|---|---|
@@ -124,6 +124,7 @@ Debug（`-Onone`）模拟器构建，数字偏保守。峰值内存列是 XCTest
 | SheetPhysicsKit | 物理阻尼多档底部弹窗：闭式弹簧、精确可逆橡皮筋、UIScrollView 风格投影与 `snapBias`、generation 令牌状态机、嵌套滚动仲裁、键盘与固有停靠点、Reduce Motion / VoiceOver 与纯 UIKit 展示层。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-sheet-physics-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-tile-crop-kit) |
 | AgendaGridKit | 扛得住夏令时、重叠排期与真实拖拽的日历时间轴：显式 Calendar 时间轴（23h/25h 日）、带列宽扩展的重叠簇、带 `+N more` 的全天横幅、O(log N + K) 区间索引、吸附策略、generation 令牌异步提交与撤销/重做、可复用可访问 UIKit 层。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-agenda-grid-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-tile-crop-kit) |
 | **TileCropKit** *（本套）* | 大图分片：EXIF 感知金字塔 + 缩放滞回、旋转视口 SAT 分片选择、带字节上限 LRU 与 generation 令牌的 actor 解码池、闭式内接裁剪几何、拖动合并撤销、分条带 PNG/JPEG/HEIC 导出与纯 UIKit 裁剪层。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-tile-crop-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-tile-crop-kit) |
+| BiometricLockKit | 像系统那样锁住 App：Face ID / Touch ID 与录入变更检测、加盐 150,000 轮 PBKDF2 PIN 与常数时间比对、无视改时钟的退避限制器、generation 令牌锁状态、切后台隐私遮罩与可访问的纯 UIKit 锁屏（200 项测试、0 警告）。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-biometric-lock-kit?utm_source=github&utm_medium=repo&utm_campaign=swift-tile-crop-kit) |
 
 ## 授权
 
