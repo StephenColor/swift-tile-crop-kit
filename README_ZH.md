@@ -103,6 +103,35 @@ Debug（`-Onone`）模拟器构建，数字偏保守。峰值内存列是 XCTest
 - **基准是 CI 机器上的 Debug 模拟器数字**，不是真机数字。
 - **`TileCropKit` 1.0.0** 是 Swift/UIKit 系列第 9 款；本文档对应当前已验证构建（`6b34547448161ba205610ad6`，commit `69d0798`）。
 
+## 已验证测试与已修 Bug 日志
+
+- **测试套件 —— 188 项测试：通过 188、跳过 0、失败 0。** Codemagic `mac_mini_m2`、Xcode 27.x、iOS 模拟器、build `6b34547448161ba205610ad6`（commit `69d0798`）、严格并发 + 警告即错误 —— 0 条 Swift 警告。
+- **测试全绿之后才抓出并修掉的真 Bug：2 个** —— 图像几何 · 内存。
+- **Bug 日志摘录（据审计记录译出）：**
+
+> CropGeometry.quadHalfPlanes 的法线指向了内侧（541 次断言失败）；CGImage.cropping(to:) 通过 data provider 让整个层级平面一直存活，LRU 记账的字节数因此漏算了整张图。
+
+以上数字与公开的 [2026 归档站](https://stephencolor.github.io/ios-flutter-2026-archive/) 一致：十款 Swift/UIKit 套件合计 2,133 项测试、45 个真 Bug（2026 年 12 月审计）。
+
+## 已知局限 / 不在范围内
+
+- **本套件自身的技术边界已在上文「诚实边界」一节列出**（演示工程不在 CI 编译；按层平面解码而非子区域流式解码；分片保持原始朝向；`TileCropView` 缩放整张画布；导出只解码一次源图、只分配一次输出位图（编码期间源图与输出并存）；HEIC 依赖系统编码器；字节预算最多重试 8 次；Debug 模拟器基准）。
+- **本仓库是展示页，不是商品本身。** 这里只有 README、授权、架构图与截图；完整 Swift 包源码、188 项 XCTest 套件与 `Examples/TileCropDemo` 都在付费压缩包里。本仓没有任何 `.swift` 文件。
+- **技术栈：** 纯 Swift / UIKit，iOS 15+，Swift 5.9+；仅 Foundation + CoreGraphics + ImageIO + UniformTypeIdentifiers + UIKit —— 零 SwiftUI、零第三方依赖。
+- **范围仅限分片浏览与无损裁剪** —— 不含滤镜、调整图层、云端上传或素材库。
+- **只有模拟器数字：** 所有测试与 `XCTMetric` 数据都产自 iOS 模拟器（CI 机器的 Debug `-Onone` 构建），不是真机数据。
+
+## 购买前须知（FAQ）
+
+**压缩包里有什么？买之前能先试用吗？**
+Gumroad 压缩包里是完整 Swift 包源码、188 项 XCTest 套件、`Examples/TileCropDemo`（9 个 Swift 源文件，自带 Xcode 工程）、中英文 README、`CHANGELOG.md` 与商业授权。本仓库展示的是架构、截图与基准表 —— 没有源码。
+
+**拿到的是什么授权？能用在客户项目里吗？**
+商业授权，一次买断：可用于不限数量的自营 App 或为客户构建的 App，可修改并以编译后的闭源 App 发布；不得转售或再分发源码。完整条款见 `LICENSE.md`。
+
+**退款、支付方式和全家桶怎么算？**
+30 天退款保证 —— 回复 Gumroad 收据即可退款。Gumroad 结账目前仅支持银行卡付款，结账页不提供 PayPal。也可以看 [Swift/UIKit 10-in-1 全家桶](https://stephencolor.gumroad.com/l/swift-uikit-10-in-1-bundle?utm_source=github&utm_medium=repo&utm_campaign=swift-tile-crop-kit-bundle)：十款一起 **$19.90**（单买合计 $29.00，立省 $9.10 / 31% · 2,133 项测试：2,130 通过、3 跳过、0 失败、0 警告 · 30 天退款）。
+
 ## 获取
 
 完整源码、测试套件、演示 App 与中英文文档都在 Gumroad —— 一次买断、商业授权、30 天退款：

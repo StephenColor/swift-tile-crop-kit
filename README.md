@@ -170,6 +170,35 @@ the mean.
 - **`TileCropKit` 1.0.0** is the ninth kit of the Swift/UIKit series; its documentation describes
   this exact verified build (`6b34547448161ba205610ad6`, commit `69d0798`).
 
+## Verified Tests & Fixed-Bug Log
+
+- **Test suite — 188 XCTest cases: 188 passed, 0 skipped, 0 failing.** Codemagic `mac_mini_m2`, Xcode 27.x, iOS Simulator, build `6b34547448161ba205610ad6` (commit `69d0798`), strict concurrency + warnings as errors — 0 Swift warnings.
+- **Real bugs found after the suite was green: 2** — image geometry · memory.
+- **From the bug log (quoted from the audit record):**
+
+> CropGeometry.quadHalfPlanes normals pointed inward (541 assertion failures); CGImage.cropping(to:) kept the whole level plane alive through its data provider, so the LRU byte charge under-reported real memory by the entire image.
+
+Counts match the [2026 archive](https://stephencolor.github.io/ios-flutter-2026-archive/) snapshot: 2,133 tests and 45 real bugs across the ten Swift/UIKit kits (December 2026 audit).
+
+## Known Limitations / Out of Scope
+
+- **Kit-specific technical boundaries are listed under Honest boundaries above** (demo not compiled in CI, level-plane decoding rather than sub-region streaming, raw-orientation tile placement, `TileCropView` zooming the whole canvas, export decodes the source once and allocates the output bitmap once (source and output coexist during encoding), HEIC depends on the OS encoder, byte-budget retries stop after 8 attempts, Debug simulator benchmarks).
+- **This repository is the showcase, not the product.** It contains README, licence, diagrams and screenshots; the full Swift package source, the 188-test XCTest suite and `Examples/TileCropDemo` ship in the paid ZIP. No `.swift` files live here.
+- **Stack:** pure Swift / UIKit, iOS 15+, Swift 5.9+; Foundation + CoreGraphics + ImageIO + UniformTypeIdentifiers + UIKit only — no SwiftUI, no third-party dependencies.
+- **Scope is tiling and lossless cropping only** — no filters, adjustment layers, cloud upload or asset library.
+- **Simulator numbers only:** every test and `XCTMetric` figure was produced on the iOS Simulator (Debug `-Onone` build on the CI machine), not on a physical device.
+
+## Before You Buy (FAQ)
+
+**What is in the ZIP, and can I try it before buying?**
+The Gumroad ZIP carries the full Swift package source, the 188-test XCTest suite, `Examples/TileCropDemo` (9 Swift sources, its own Xcode project), the English + Chinese README, `CHANGELOG.md` and the commercial licence. This repository shows the architecture, screenshots and benchmark tables — there is no source code here.
+
+**What licence do I get, and can I use it in client work?**
+Commercial licence, one-time purchase: use the source in an unlimited number of apps you build or build for clients, modify it and ship compiled apps closed source. Reselling or redistributing the source is not allowed. Full terms: `LICENSE.md`.
+
+**What about refunds, payment methods and the bundle?**
+30-day money-back guarantee — reply to your Gumroad receipt. Gumroad checkout accepts card payments; PayPal is not offered at checkout. Or get all ten Swift/UIKit kits for **$19.90** in the [Swift/UIKit 10-in-1 Bundle](https://stephencolor.gumroad.com/l/swift-uikit-10-in-1-bundle?utm_source=github&utm_medium=repo&utm_campaign=swift-tile-crop-kit-bundle) (vs $29.00 individually · save $9.10 / 31% · 2,133 tests: 2,130 passed, 3 skipped, 0 failures, 0 warnings · 30-day refund).
+
 ## Get it
 
 Full source, the test suite, the demo app and the English + Chinese documentation are on Gumroad —
